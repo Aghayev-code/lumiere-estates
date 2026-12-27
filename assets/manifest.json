@@ -1,0 +1,324 @@
+{
+ "project": "Lumière Estates",
+ "properties": [
+  {
+   "id": "villa-solenne",
+   "name": "Villa Solenne",
+   "place": "Cap Ferrat, France",
+   "type": "Villa",
+   "price": 18500000,
+   "beds": 6,
+   "baths": 7,
+   "area": 780,
+   "aspect": "South-west",
+   "light": "Evening"
+  },
+  {
+   "id": "casa-ondara",
+   "name": "Casa Ondara",
+   "place": "Mallorca, Spain",
+   "type": "Villa",
+   "price": 9400000,
+   "beds": 5,
+   "baths": 5,
+   "area": 540,
+   "aspect": "South",
+   "light": "All day"
+  },
+  {
+   "id": "penthouse-aurelio",
+   "name": "Penthouse Aurelio",
+   "place": "Milan, Italy",
+   "type": "Penthouse",
+   "price": 7200000,
+   "beds": 4,
+   "baths": 4,
+   "area": 320,
+   "aspect": "West",
+   "light": "Evening"
+  },
+  {
+   "id": "masseria-torrebianca",
+   "name": "Masseria Torrebianca",
+   "place": "Puglia, Italy",
+   "type": "Estate",
+   "price": 11800000,
+   "beds": 9,
+   "baths": 10,
+   "area": 1150,
+   "aspect": "East",
+   "light": "Morning"
+  },
+  {
+   "id": "thalassa-house",
+   "name": "Thalassa House",
+   "place": "Paros, Greece",
+   "type": "Villa",
+   "price": 6100000,
+   "beds": 4,
+   "baths": 4,
+   "area": 360,
+   "aspect": "West",
+   "light": "Evening"
+  },
+  {
+   "id": "maison-verriere",
+   "name": "Maison Verrière",
+   "place": "Paris, France",
+   "type": "Townhouse",
+   "price": 14200000,
+   "beds": 5,
+   "baths": 5,
+   "area": 460,
+   "aspect": "East",
+   "light": "Morning"
+  },
+  {
+   "id": "cobertura-tejo",
+   "name": "Cobertura Tejo",
+   "place": "Lisbon, Portugal",
+   "type": "Penthouse",
+   "price": 4300000,
+   "beds": 3,
+   "baths": 3,
+   "area": 240,
+   "aspect": "South",
+   "light": "All day"
+  },
+  {
+   "id": "quinta-da-nevoa",
+   "name": "Quinta da Névoa",
+   "place": "Comporta, Portugal",
+   "type": "Estate",
+   "price": 8700000,
+   "beds": 6,
+   "baths": 6,
+   "area": 690,
+   "aspect": "South-east",
+   "light": "Morning"
+  }
+ ],
+ "assets": [
+  {
+   "file": "lumiere-villa-solenne-hero-dusk-16x9.png",
+   "ratio": "16:9",
+   "title": "Villa Solenne: hero, desktop",
+   "section": "Home: hero",
+   "alt": "Villa Solenne above the Mediterranean before sunset",
+   "property": "villa-solenne"
+  },
+  {
+   "file": "lumiere-villa-solenne-hero-dusk-2x3.png",
+   "ratio": "2:3",
+   "title": "Villa Solenne: hero, phone",
+   "section": "Home: hero below 768px",
+   "alt": "Villa Solenne seen along its pool before sunset",
+   "property": "villa-solenne"
+  },
+  {
+   "file": "lumiere-villa-solenne-terrace-3x2.png",
+   "ratio": "3:2",
+   "title": "Villa Solenne: terrace",
+   "section": "Home: featured properties; Properties: grid; Villa Solenne: gallery",
+   "alt": "The covered stone terrace at Villa Solenne",
+   "property": "villa-solenne"
+  },
+  {
+   "file": "lumiere-villa-solenne-living-room-4x5.png",
+   "ratio": "4:5",
+   "title": "Villa Solenne: living room",
+   "section": "Villa Solenne: gallery",
+   "alt": "The living room at Villa Solenne open to its terrace",
+   "property": "villa-solenne"
+  },
+  {
+   "file": "lumiere-casa-ondara-exterior-olive-court-3x2.png",
+   "ratio": "3:2",
+   "title": "Casa Ondara: olive court",
+   "section": "Home: featured properties; Properties: grid; Casa Ondara: gallery, first image",
+   "alt": "Casa Ondara behind an old olive tree",
+   "property": "casa-ondara"
+  },
+  {
+   "file": "lumiere-casa-ondara-concrete-oak-detail-4x5.png",
+   "ratio": "4:5",
+   "title": "Casa Ondara: concrete and oak",
+   "section": "Home: agency philosophy; Casa Ondara: gallery",
+   "alt": "Board-marked concrete meeting an oak screen",
+   "property": "casa-ondara"
+  },
+  {
+   "file": "lumiere-casa-ondara-lap-pool-4x5.png",
+   "ratio": "4:5",
+   "title": "Casa Ondara: lap pool",
+   "section": "Casa Ondara: gallery",
+   "alt": "The lap pool at Casa Ondara between concrete and pines",
+   "property": "casa-ondara"
+  },
+  {
+   "file": "lumiere-penthouse-aurelio-salon-evening-3x2.png",
+   "ratio": "3:2",
+   "title": "Penthouse Aurelio: salon",
+   "section": "Home: featured properties; Properties: grid; Penthouse Aurelio: gallery, first image",
+   "alt": "The walnut salon of Penthouse Aurelio at evening",
+   "property": "penthouse-aurelio"
+  },
+  {
+   "file": "lumiere-penthouse-aurelio-dining-room-4x5.png",
+   "ratio": "4:5",
+   "title": "Penthouse Aurelio: dining room",
+   "section": "Penthouse Aurelio: gallery",
+   "alt": "The travertine dining table in Penthouse Aurelio",
+   "property": "penthouse-aurelio"
+  },
+  {
+   "file": "lumiere-penthouse-aurelio-roof-terrace-4x5.png",
+   "ratio": "4:5",
+   "title": "Penthouse Aurelio: roof terrace",
+   "section": "Penthouse Aurelio: gallery",
+   "alt": "The roof terrace of Penthouse Aurelio",
+   "property": "penthouse-aurelio"
+  },
+  {
+   "file": "lumiere-masseria-torrebianca-coast-groves-3x2.png",
+   "ratio": "3:2",
+   "title": "Masseria Torrebianca: groves and coast",
+   "section": "Home: featured properties; Properties: grid; Masseria Torrebianca: gallery, first image",
+   "alt": "Masseria Torrebianca among olive groves by the sea",
+   "property": "masseria-torrebianca"
+  },
+  {
+   "file": "lumiere-masseria-torrebianca-vaulted-hall-4x5.png",
+   "ratio": "4:5",
+   "title": "Masseria Torrebianca: vaulted hall",
+   "section": "Masseria Torrebianca: gallery",
+   "alt": "The vaulted limestone hall of Masseria Torrebianca",
+   "property": "masseria-torrebianca"
+  },
+  {
+   "file": "lumiere-masseria-torrebianca-courtyard-4x5.png",
+   "ratio": "4:5",
+   "title": "Masseria Torrebianca: courtyard",
+   "section": "Masseria Torrebianca: gallery",
+   "alt": "The courtyard stair at Masseria Torrebianca",
+   "property": "masseria-torrebianca"
+  },
+  {
+   "file": "lumiere-thalassa-house-living-room-sea-window-3x2.png",
+   "ratio": "3:2",
+   "title": "Thalassa House: living room",
+   "section": "Home: featured properties; Properties: grid; Thalassa House: gallery, first image",
+   "alt": "The living room of Thalassa House, a square window to the Aegean",
+   "property": "thalassa-house"
+  },
+  {
+   "file": "lumiere-thalassa-house-hillside-exterior-4x5.png",
+   "ratio": "4:5",
+   "title": "Thalassa House: hillside",
+   "section": "Thalassa House: gallery",
+   "alt": "Thalassa House set into a terraced hillside",
+   "property": "thalassa-house"
+  },
+  {
+   "file": "lumiere-thalassa-house-bedroom-4x5.png",
+   "ratio": "4:5",
+   "title": "Thalassa House: bedroom",
+   "section": "Thalassa House: gallery",
+   "alt": "A plaster bedroom in Thalassa House",
+   "property": "thalassa-house"
+  },
+  {
+   "file": "lumiere-maison-verriere-garden-facade-3x2.png",
+   "ratio": "3:2",
+   "title": "Maison Verrière: garden facade",
+   "section": "Properties: grid; Maison Verrière: gallery, first image",
+   "alt": "The glass garden facade of Maison Verrière",
+   "property": "maison-verriere"
+  },
+  {
+   "file": "lumiere-maison-verriere-staircase-detail-4x5.png",
+   "ratio": "4:5",
+   "title": "Maison Verrière: staircase",
+   "section": "About: philosophy; Maison Verrière: gallery",
+   "alt": "The stone staircase and bronze handrail at Maison Verrière",
+   "property": "maison-verriere"
+  },
+  {
+   "file": "lumiere-maison-verriere-library-4x5.png",
+   "ratio": "4:5",
+   "title": "Maison Verrière: library",
+   "section": "Maison Verrière: gallery",
+   "alt": "The oak library in Maison Verrière",
+   "property": "maison-verriere"
+  },
+  {
+   "file": "lumiere-cobertura-tejo-terrace-river-3x2.png",
+   "ratio": "3:2",
+   "title": "Cobertura Tejo: river terrace",
+   "section": "Properties: grid; Cobertura Tejo: gallery, first image",
+   "alt": "The terrace of Cobertura Tejo above the river",
+   "property": "cobertura-tejo"
+  },
+  {
+   "file": "lumiere-cobertura-tejo-kitchen-4x5.png",
+   "ratio": "4:5",
+   "title": "Cobertura Tejo: kitchen",
+   "section": "Cobertura Tejo: gallery",
+   "alt": "The ash and limestone kitchen in Cobertura Tejo",
+   "property": "cobertura-tejo"
+  },
+  {
+   "file": "lumiere-cobertura-tejo-bathroom-4x5.png",
+   "ratio": "4:5",
+   "title": "Cobertura Tejo: bathroom",
+   "section": "Cobertura Tejo: gallery",
+   "alt": "The limestone bathroom in Cobertura Tejo",
+   "property": "cobertura-tejo"
+  },
+  {
+   "file": "lumiere-quinta-da-nevoa-pavilions-mist-3x2.png",
+   "ratio": "3:2",
+   "title": "Quinta da Névoa: pavilions in mist",
+   "section": "Properties: grid; Quinta da Névoa: gallery, first image",
+   "alt": "The timber pavilions of Quinta da Névoa in morning mist",
+   "property": "quinta-da-nevoa"
+  },
+  {
+   "file": "lumiere-quinta-da-nevoa-pavilion-living-4x5.png",
+   "ratio": "4:5",
+   "title": "Quinta da Névoa: pavilion living room",
+   "section": "Quinta da Névoa: gallery",
+   "alt": "A timber pavilion interior at Quinta da Névoa",
+   "property": "quinta-da-nevoa"
+  },
+  {
+   "file": "lumiere-quinta-da-nevoa-boardwalk-4x5.png",
+   "ratio": "4:5",
+   "title": "Quinta da Névoa: boardwalk",
+   "section": "Quinta da Névoa: gallery",
+   "alt": "The boardwalk through the dunes at Quinta da Névoa",
+   "property": "quinta-da-nevoa"
+  },
+  {
+   "file": "lumiere-coastline-aerial-16x9.png",
+   "ratio": "16:9",
+   "title": "Coastline",
+   "section": "Home: exclusive locations",
+   "alt": "A Mediterranean coastline seen from above"
+  },
+  {
+   "file": "lumiere-light-on-plaster-4x5.png",
+   "ratio": "4:5",
+   "title": "Light on plaster",
+   "section": "Home: editorial introduction",
+   "alt": "Evening light falling on a plaster wall"
+  },
+  {
+   "file": "lumiere-studio-office-3x2.png",
+   "ratio": "3:2",
+   "title": "Office",
+   "section": "About: agency story; Contact: office",
+   "alt": "A quiet office with an oak table and an architectural model"
+  }
+ ]
+}
