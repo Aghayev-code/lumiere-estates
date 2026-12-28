@@ -7,7 +7,7 @@
     "images:check": "node scripts/check-images.mjs",
     "dev": "react-router dev",
     "build": "react-router build && node scripts/postbuild.mjs",
-    "build:link": "bash -c 'vite build -c vite.link.config.ts --mode link && sed -i \"s| crossorigin||g\" build/link/index.html && mkdir -p build/link/img && find public/img -name \"*.webp\" -exec cp {} build/link/img/ \\;'",
+    "build:link": "bash -c 'vite build -c vite.link.config.ts --mode link && sed -i \"s| crossorigin||g\" build/link/index.html && node scripts/link-images.mjs'",
     "build:pages": "SITE_BASE=/lumiere-estates/ VITE_SITE_URL=https://aghayev-code.github.io/lumiere-estates npm run build",
     "preview": "node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc --noEmit",

@@ -16,9 +16,10 @@ type Props = {
   style?: CSSProperties;
 };
 
-// The single-page link build (see link/) sits under an unknown path and serves WebP only.
+// The single-page link build (see link/) sits under an unknown path and serves WebP in two sizes only, see scripts/link-images.mjs.
 const linkBuild = import.meta.env.MODE === "link";
-const set = (name: string, type: string) => library[name].widths.map((w) => `${import.meta.env.BASE_URL}img/${name}-${w}.${type} ${w}w`).join(", ");
+const widths = (name: string) => library[name].widths.filter((w, i, all) => !linkBuild || w === 800 || i === all.length - 1);
+const set = (name: string, type: string) => widths(name).map((w) => `${import.meta.env.BASE_URL}img/${name}-${w}.${type} ${w}w`).join(", ");
 
 export const photo = (name: string) => library[name];
 
