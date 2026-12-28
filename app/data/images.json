@@ -67,160 +67,267 @@
     "title": "Penthouse Aurelio: dining room",
     "alt": "The travertine dining table in Penthouse Aurelio",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Evening"
   },
   "lumiere-penthouse-aurelio-roof-terrace-4x5": {
     "title": "Penthouse Aurelio: roof terrace",
     "alt": "The roof terrace of Penthouse Aurelio",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Evening"
   },
   "lumiere-masseria-torrebianca-coast-groves-3x2": {
     "title": "Masseria Torrebianca: groves and coast",
     "alt": "Masseria Torrebianca among olive groves by the sea",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "Morning"
   },
   "lumiere-masseria-torrebianca-vaulted-hall-4x5": {
     "title": "Masseria Torrebianca: vaulted hall",
     "alt": "The vaulted limestone hall of Masseria Torrebianca",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Morning"
   },
   "lumiere-masseria-torrebianca-courtyard-4x5": {
     "title": "Masseria Torrebianca: courtyard",
     "alt": "The courtyard stair at Masseria Torrebianca",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Morning"
   },
   "lumiere-thalassa-house-living-room-sea-window-3x2": {
     "title": "Thalassa House: living room",
     "alt": "The living room of Thalassa House, a square window to the Aegean",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "Evening"
   },
   "lumiere-thalassa-house-hillside-exterior-4x5": {
     "title": "Thalassa House: hillside",
     "alt": "Thalassa House set into a terraced hillside",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Evening"
   },
   "lumiere-thalassa-house-bedroom-4x5": {
     "title": "Thalassa House: bedroom",
     "alt": "A plaster bedroom in Thalassa House",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Evening"
   },
   "lumiere-maison-verriere-garden-facade-3x2": {
     "title": "Maison Verrière: garden facade",
     "alt": "The glass garden facade of Maison Verrière",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "Morning"
   },
   "lumiere-maison-verriere-staircase-detail-4x5": {
     "title": "Maison Verrière: staircase",
     "alt": "The stone staircase and bronze handrail at Maison Verrière",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Morning"
   },
   "lumiere-maison-verriere-library-4x5": {
     "title": "Maison Verrière: library",
     "alt": "The oak library in Maison Verrière",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Morning"
   },
   "lumiere-cobertura-tejo-terrace-river-3x2": {
     "title": "Cobertura Tejo: river terrace",
     "alt": "The terrace of Cobertura Tejo above the river",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "All day"
   },
   "lumiere-cobertura-tejo-kitchen-4x5": {
     "title": "Cobertura Tejo: kitchen",
     "alt": "The ash and limestone kitchen in Cobertura Tejo",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "All day"
   },
   "lumiere-cobertura-tejo-bathroom-4x5": {
     "title": "Cobertura Tejo: bathroom",
     "alt": "The limestone bathroom in Cobertura Tejo",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "All day"
   },
   "lumiere-quinta-da-nevoa-pavilions-mist-3x2": {
     "title": "Quinta da Névoa: pavilions in mist",
     "alt": "The timber pavilions of Quinta da Névoa in morning mist",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "Morning"
   },
   "lumiere-quinta-da-nevoa-pavilion-living-4x5": {
     "title": "Quinta da Névoa: pavilion living room",
     "alt": "A timber pavilion interior at Quinta da Névoa",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Morning"
   },
   "lumiere-quinta-da-nevoa-boardwalk-4x5": {
     "title": "Quinta da Névoa: boardwalk",
     "alt": "The boardwalk through the dunes at Quinta da Névoa",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Morning"
   },
   "lumiere-coastline-aerial-16x9": {
     "title": "Coastline",
     "alt": "A Mediterranean coastline seen from above",
     "ratio": "16 / 9",
-    "height": 0,
-    "widths": [],
+    "height": 1125,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2000
+    ],
     "light": "Evening"
   },
   "lumiere-light-on-plaster-4x5": {
     "title": "Light on plaster",
     "alt": "Evening light falling on a plaster wall",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Evening"
   },
   "lumiere-studio-office-3x2": {
     "title": "Office",
     "alt": "A quiet office with an oak table and an architectural model",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "Evening"
   }
 }

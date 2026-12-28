@@ -1,23 +1,24 @@
-// Compares assets/source/ with assets/manifest.json. No dependencies.
+// Compares assets/source/ with assets/manifest.json. Originals may be PNG or JPEG under the same name.
 // Usage: node scripts/check-images.mjs   Exit code 1 if anything is missing or unusable.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const root = new URL('../assets/', import.meta.url);
 const { project, assets } = JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8'));
-const expected = new Set(assets.map((a) => a.file));
+const jpg = (file) => file.replace(/\.png$/, '.jpg');
+const expected = new Set(assets.flatMap((a) => [a.file, jpg(a.file)]));
 let bad = 0;
 
 for (const { file, ratio } of assets) {
-  const url = new URL(`source/${file}`, root);
+  const url = [file, jpg(file)].map((f) => new URL(`source/${f}`, root)).find(existsSync);
   let note;
-  if (!existsSync(url)) note = 'MISSING';
+  if (!url) note = 'MISSING';
   else {
-    const buf = readFileSync(url);
-    if (buf.length < 24 || buf.toString('latin1', 1, 4) !== 'PNG') note = 'NOT A PNG';
+    const meta = await sharp(fileURLToPath(url)).metadata().catch(() => null);
+    if (!meta) note = 'NOT AN IMAGE';
     else {
-      const w = buf.readUInt32BE(16);
-      const h = buf.readUInt32BE(20);
+      const { width: w, height: h } = meta;
       const [rw, rh] = ratio.split(':').map(Number);
       const crop = 1 - Math.min(w / h / (rw / rh), rw / rh / (w / h));
       const warnings = [];

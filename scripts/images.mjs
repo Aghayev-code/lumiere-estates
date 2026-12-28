@@ -3,6 +3,7 @@
 // Images that have not been supplied yet are recorded with no widths.
 import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
@@ -22,10 +23,13 @@ async function encode(file, source, make) {
 }
 
 const result = {};
-for (const { file, ratio, title, alt, property } of assets) {
+const queue = assets.values();
+async function work() {
+  for (const { file, ratio, title, alt, property } of queue) {
   const name = file.replace(/\.png$/, "");
   const [rw, rh] = ratio.split(":").map(Number);
-  const source = `${root}assets/source/${file}`;
+  // Originals may be PNG or JPEG under the same name.
+  const source = [file, `${name}.jpg`].map((f) => `${root}assets/source/${f}`).find(existsSync) ?? `${root}assets/source/${file}`;
   const entry = { title, alt, ratio: `${rw} / ${rh}`, height: 0, widths: [], light: properties.find((p) => p.id === property)?.light ?? "Evening" };
   if (existsSync(source)) {
     const meta = await sharp(source).metadata();
@@ -40,12 +44,15 @@ for (const { file, ratio, title, alt, property } of assets) {
     entry.height = Math.round((widths.at(-1) * rh) / rw);
   }
   result[name] = entry;
+  }
 }
+for (const { file } of assets) result[file.replace(/\.png$/, "")] = null; // keeps manifest order
+await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, work));
 for (const f of await readdir(out)) if (!wanted.has(f)) await rm(`${out}/${f}`);
 
 // Social card, cut from the hero.
-const hero = `${root}assets/source/lumiere-villa-solenne-hero-dusk-16x9.png`;
-if (existsSync(hero)) await sharp(hero).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82 }).toFile(`${root}public/social-card.jpg`);
+const hero = ["png", "jpg"].map((x) => `${root}assets/source/lumiere-villa-solenne-hero-dusk-16x9.${x}`).find(existsSync);
+if (hero) await sharp(hero).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82 }).toFile(`${root}public/social-card.jpg`);
 
 await writeFile(`${root}app/data/images.json`, JSON.stringify(result, null, 2) + "\n");
 const ready = Object.values(result).filter((r) => r.widths.length).length;
