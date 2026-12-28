@@ -3,64 +3,107 @@
     "title": "Villa Solenne: hero, desktop",
     "alt": "Villa Solenne above the Mediterranean before sunset",
     "ratio": "16 / 9",
-    "height": 0,
-    "widths": [],
+    "height": 1125,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2000
+    ],
     "light": "Evening"
   },
   "lumiere-villa-solenne-hero-dusk-2x3": {
     "title": "Villa Solenne: hero, phone",
     "alt": "Villa Solenne seen along its pool before sunset",
     "ratio": "2 / 3",
-    "height": 0,
-    "widths": [],
+    "height": 1524,
+    "widths": [
+      480,
+      800,
+      1016
+    ],
     "light": "Evening"
   },
   "lumiere-villa-solenne-terrace-3x2": {
     "title": "Villa Solenne: terrace",
     "alt": "The covered stone terrace at Villa Solenne",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "Evening"
   },
   "lumiere-villa-solenne-living-room-4x5": {
     "title": "Villa Solenne: living room",
     "alt": "The living room at Villa Solenne open to its terrace",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "Evening"
   },
   "lumiere-casa-ondara-exterior-olive-court-3x2": {
     "title": "Casa Ondara: olive court",
     "alt": "Casa Ondara behind an old olive tree",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "All day"
   },
   "lumiere-casa-ondara-concrete-oak-detail-4x5": {
     "title": "Casa Ondara: concrete and oak",
     "alt": "Board-marked concrete meeting an oak screen",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "All day"
   },
   "lumiere-casa-ondara-lap-pool-4x5": {
     "title": "Casa Ondara: lap pool",
     "alt": "The lap pool at Casa Ondara between concrete and pines",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": [],
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ],
     "light": "All day"
   },
   "lumiere-penthouse-aurelio-salon-evening-3x2": {
     "title": "Penthouse Aurelio: salon",
     "alt": "The walnut salon of Penthouse Aurelio at evening",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": [],
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ],
     "light": "Evening"
   },
   "lumiere-penthouse-aurelio-dining-room-4x5": {
