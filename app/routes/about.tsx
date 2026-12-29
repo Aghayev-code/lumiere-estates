@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Photo } from "../components/Photo";
+import { Sundial } from "../components/Sundial";
 import { pageMeta } from "../lib/meta";
 
 export const meta = () =>
@@ -21,9 +22,9 @@ const team = [
 export default function About() {
   return (
     <>
-      <header className="wrap page-head"><h1>An agency that keeps a sundial’s hours</h1></header>
+      <header className="wrap page-head about-head"><h1>An agency that keeps a sundial’s hours</h1><Sundial /></header>
       <section className="grid about-story" aria-labelledby="story">
-        <Photo name="lumiere-studio-office-3x2" sizes="(min-width: 768px) 66vw, 100vw" priority />
+        <Photo name="lumiere-studio-office-3x2" sizes="(min-width: 768px) 66vw, 100vw" />
         <div>
           <h2 id="story" className="about-title">Our story</h2>
           <p>Lumière means light. The agency began with a simple irritation: every listing gave the number of rooms, and none said which of them was pleasant to be in.</p>

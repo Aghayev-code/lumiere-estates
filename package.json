@@ -11,12 +11,14 @@
     "build:pages": "SITE_BASE=/lumiere-estates/ VITE_SITE_URL=https://aghayev-code.github.io/lumiere-estates npm run build",
     "preview": "node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc --noEmit",
-    "test": "playwright test --trace off --reporter=line"
+    "test": "playwright test --trace off --reporter=line",
+    "map": "node scripts/map.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource/gilda-display": "^6.0.1",
     "@react-router/node": "^8.5.5",
+    "gsap": "^3.15.1",
     "isbot": "^5.2.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -29,8 +31,11 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "d3-geo": "^3.1.2",
     "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "world-atlas": "^2.0.2"
   }
 }

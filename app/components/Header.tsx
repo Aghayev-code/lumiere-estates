@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { pages, site } from "../data/site";
+import { useReturning } from "../lib/motion";
+import { Photo } from "./Photo";
 
 export function Header({ overPhoto }: { overPhoto: boolean }) {
+  const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const close = () => dialog.current?.close();
+  useReturning(header, pathname);
 
   useEffect(close, [pathname]);
 
@@ -19,13 +23,14 @@ export function Header({ overPhoto }: { overPhoto: boolean }) {
   }, []);
 
   return (
-    <header className={`header ${overPhoto ? "header-over" : ""}`}>
+    <header ref={header} className={`header ${overPhoto ? "header-over" : ""}`}>
       <Link to="/" viewTransition className="logo" aria-label={`${site.name}, home`}>{site.name}</Link>
       <nav className="header-nav" aria-label="Main">
         {pages.map((p) => <NavLink key={p.to} to={p.to} viewTransition>{p.label}</NavLink>)}
       </nav>
       <button type="button" className="menu-button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => { dialog.current?.showModal(); setOpen(true); }}>Menu</button>
       <dialog ref={dialog} id="mobile-menu" className="mobile-menu" aria-label="Main menu" onClose={() => setOpen(false)}>
+        <Photo name="lumiere-light-on-plaster-4x5" sizes="100vw" decorative />
         <div className="mobile-top">
           <Link to="/" viewTransition className="logo" onClick={close}>{site.name}</Link>
           <button type="button" className="menu-button" onClick={close}>Close</button>
@@ -35,7 +40,10 @@ export function Header({ overPhoto }: { overPhoto: boolean }) {
             <NavLink key={p.to} to={p.to} end={p.to === "/"} viewTransition onClick={close}>{p.label}</NavLink>
           ))}
         </nav>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p className="mobile-contact">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={`tel:${site.phone.replace(/ /g, "")}`}>{site.phone}</a>
+        </p>
       </dialog>
     </header>
   );

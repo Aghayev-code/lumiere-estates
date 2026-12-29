@@ -1,6 +1,8 @@
 import { Link, useLocation } from "react-router";
+import { AskBar } from "../components/AskBar";
 import { Daylight } from "../components/Daylight";
 import { Gallery } from "../components/Gallery";
+import { HomesMap } from "../components/HomesMap";
 import { InquiryForm } from "../components/InquiryForm";
 import { PropertyCard } from "../components/PropertyCard";
 import { area, byId, euro, properties, related } from "../data/properties";
@@ -44,6 +46,10 @@ export default function PropertyPage() {
 
       <Gallery name={p.name} images={p.gallery} />
 
+      <dl className="wrap home-key" aria-label="At a glance">
+        {[["Bedrooms", p.beds], ["Bathrooms", p.baths], ["Living area", area(p.area)], ["Faces", p.aspect]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+
       <section className="wrap grid home-about" aria-labelledby="about">
         <div className="home-text">
           <h2 id="about" className="home-summary">{p.summary}</h2>
@@ -66,6 +72,7 @@ export default function PropertyPage() {
           <p>The exact address is shared before a visit.</p>
           <a className="link" href={`https://www.openstreetmap.org/#map=${zoom}/${lat}/${lon}`} target="_blank" rel="noreferrer">See the area on a map</a>
         </div>
+        <HomesMap country={p.country} home={p.id} />
       </section>
 
       <section className="invite" aria-labelledby="ask">
@@ -84,6 +91,7 @@ export default function PropertyPage() {
           {related(p).map((o) => <PropertyCard key={o.id} property={o} morph={false} mark={false} sizes="(min-width: 768px) 32vw, 100vw" />)}
         </div>
       </section>
+      <AskBar property={p} />
     </article>
   );
 }

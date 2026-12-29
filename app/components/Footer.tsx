@@ -10,7 +10,7 @@ export const Footer = () => (
         <ul>{[{ to: "/", label: "Home" }, ...pages].map((p) => <li key={p.to}><Link to={p.to} viewTransition>{p.label}</Link></li>)}</ul>
       </nav>
       <nav className="footer-homes" aria-label="Homes">
-        <ul>{properties.map((p) => <li key={p.id}><Link to={`/properties/${p.id}`} viewTransition>{p.name}</Link></li>)}</ul>
+        <ul>{properties.map((p) => <li key={p.id}><Link to={`/properties/${p.id}`} viewTransition>{p.name}<span>{p.place}</span></Link></li>)}</ul>
       </nav>
       <address>
         {site.office.map((l) => <span key={l}>{l}</span>)}

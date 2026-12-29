@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router";
 import { PropertyCard } from "../components/PropertyCard";
+import { Sentence } from "../components/Sentence";
 import { type Choice, type FilterKey, filterKeys, filters, find, readChoice, toQuery } from "../data/filters";
 import { pageMeta } from "../lib/meta";
 import { useHydrated } from "../lib/useHydrated";
@@ -23,20 +24,8 @@ export default function Properties() {
     <>
       <section className="wrap listing-head">
         <h1 className="visually-hidden">Properties</h1>
-        <form className="sentence" aria-label="Filter homes" onSubmit={(e) => e.preventDefault()}>
-          <span>Show me </span>
-          {filterKeys.map((k) => {
-            const { any, options, name } = filters[k];
-            return (
-              <span key={k} className="pick">
-                <span aria-hidden="true">{options.find((o) => o.value === choice[k])?.phrase ?? any.phrase}</span>
-                <select aria-label={name} value={choice[k] ?? ""} onChange={(e) => set(k, e.target.value)}>
-                  <option value="">{any.label}</option>
-                  {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-              </span>
-            );
-          })}
+        <form aria-label="Filter homes" onSubmit={(e) => e.preventDefault()}>
+          <Sentence choice={choice} onPick={set} />
         </form>
         <div className="listing-count">
           <p role="status">{homes.length === 1 ? "1 home" : `${homes.length} homes`}. All homes and prices are samples.</p>
@@ -46,7 +35,7 @@ export default function Properties() {
 
       {homes.length ? (
         <ul key={toQuery(choice)} className="wrap grid listing">
-          {homes.map((p) => <li key={p.id}><PropertyCard property={p} heading="h2" sizes="(min-width: 768px) 55vw, 100vw" /></li>)}
+          {homes.map((p) => <li key={p.id}><PropertyCard property={p} heading="h2" sizes="(min-width: 768px) 55vw, 110vw" /></li>)}
         </ul>
       ) : (
         <div className="wrap listing-empty">

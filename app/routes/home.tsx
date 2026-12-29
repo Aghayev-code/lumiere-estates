@@ -1,17 +1,33 @@
+import { useRef } from "react";
 import { Link } from "react-router";
 import { InquiryForm } from "../components/InquiryForm";
 import { Photo } from "../components/Photo";
+import { Places } from "../components/Places";
 import { PropertyCard } from "../components/PropertyCard";
 import { SearchForm } from "../components/SearchForm";
-import { countries, toQuery } from "../data/filters";
 import { byId, properties } from "../data/properties";
 import { site } from "../data/site";
 import { pageMeta } from "../lib/meta";
+import { useMotion } from "../lib/motion";
 
 export const meta = () =>
   pageMeta("Lumière Estates | Exceptional homes, chosen for their light", "Villas, penthouses, estates and townhouses in France, Italy, Spain, Portugal and Greece, each described by its architecture and its light.", "/");
 
 const [solenne, ondara, aurelio, torrebianca] = ["villa-solenne", "casa-ondara", "penthouse-aurelio", "masseria-torrebianca"].map((id) => byId(id)!);
+
+/** The room is dark until the page brings the light to it. */
+function Plaster() {
+  const ref = useRef<HTMLDivElement>(null);
+  useMotion(ref, "(min-width: 1px)", (gsap, root) => {
+    gsap.fromTo(".plaster-night", { opacity: 0.72 }, { opacity: 0, ease: "none", scrollTrigger: { trigger: root, start: "top 90%", end: "center 55%", scrub: true } });
+  });
+  return (
+    <div ref={ref} className="plaster">
+      <Photo name="lumiere-light-on-plaster-4x5" sizes="(min-width: 768px) 34vw, 80vw" />
+      <div className="plaster-night" />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -29,7 +45,7 @@ export default function Home() {
           <p>So we visit every home at different hours, and write down which way it faces, when the sun arrives and what it reaches. You will find that beside the price and the plans, because it is what people remember after they move in.</p>
           <Link to="/about" viewTransition className="link">How we work</Link>
         </div>
-        <Photo name="lumiere-light-on-plaster-4x5" sizes="(min-width: 768px) 34vw, 70vw" />
+        <Plaster />
       </section>
 
       <section className="featured" aria-labelledby="featured">
@@ -37,33 +53,18 @@ export default function Home() {
           <h2 id="featured" className="display">Homes to see now</h2>
           <Link to="/properties" viewTransition className="link">See all {properties.length} homes</Link>
         </div>
-        <PropertyCard property={solenne} sizes="(min-width: 768px) 75vw, 100vw" className="card-lead"><p className="card-summary">{solenne.summary}</p></PropertyCard>
-        <div className="wrap grid featured-pair">
+        <PropertyCard property={solenne} sizes="(min-width: 768px) 75vw, 130vw" className="card-lead" settle><p className="card-summary">{solenne.summary}</p></PropertyCard>
+        <div className="featured-pair" role="group" aria-label="Two more homes" tabIndex={0}>
           <PropertyCard property={ondara} sizes="(min-width: 768px) 40vw, 100vw" />
           <PropertyCard property={aurelio} sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
-        <PropertyCard property={torrebianca} sizes="100vw" className="card-wide" />
+        <PropertyCard property={torrebianca} sizes="100vw" className="card-wide" settle />
       </section>
 
       <section className="places" aria-labelledby="places">
-        <Photo name="lumiere-coastline-aerial-16x9" sizes="100vw" />
-        <div className="wrap">
-          <h2 id="places" className="places-title">Where we work</h2>
-          <ul>
-            {countries.map((c) => {
-              const homes = properties.filter((p) => p.country === c);
-              return (
-                <li key={c}>
-                  <Link to={`/properties${toQuery({ location: c.toLowerCase() })}`} viewTransition>
-                    <span className="places-country">{c}</span>
-                    <span>{homes.map((p) => p.place).join(", ")}</span>
-                    <span>{homes.length} {homes.length === 1 ? "home" : "homes"}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <Photo name="lumiere-coastline-aerial-16x9" sizes="(max-width: 767px) 180vw, 100vw" settle />
+        <div className="wrap"><h2 id="places" className="display">Where we work</h2></div>
+        <Places />
       </section>
 
       <section className="wrap grid philosophy" aria-labelledby="philosophy">

@@ -10,8 +10,12 @@ type Props = {
   sizes: string;
   /** Alternative crop for narrow screens, used once it has been supplied. */
   phone?: string;
-  /** Loads at once and skips the reveal. For the first image on a page. */
+  /** Loads at once. For the first image on a page. */
   priority?: boolean;
+  /** Settles once from slightly too close, when scrolled into view. For photographs as wide as the page. */
+  settle?: boolean;
+  /** Repeats a photograph described elsewhere, so it is silent. */
+  decorative?: boolean;
   className?: string;
   style?: CSSProperties;
 };
@@ -23,7 +27,7 @@ const set = (name: string, type: string) => widths(name).map((w) => `${import.me
 
 export const photo = (name: string) => library[name];
 
-export function Photo({ name, sizes, phone, priority, className = "", style }: Props) {
+export function Photo({ name, sizes, phone, priority, settle, decorative, className = "", style }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const entry = library[name];
   if (!entry) throw new Error(`Unknown image: ${name}`);
@@ -31,7 +35,7 @@ export function Photo({ name, sizes, phone, priority, className = "", style }: P
   // Set apart only once scripts run, and only below the fold, so nothing depends on it.
   useEffect(() => {
     const el = ref.current;
-    if (!el || priority || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !settle || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.dataset.reveal = "wait";
     const observer = new IntersectionObserver(
@@ -47,7 +51,7 @@ export function Photo({ name, sizes, phone, priority, className = "", style }: P
       observer.disconnect();
       delete el.dataset.reveal;
     };
-  }, [name, priority]);
+  }, [name, settle]);
 
   const phoneReady = phone && library[phone].widths.length > 0;
   const largest = entry.widths.at(-1);
@@ -65,7 +69,7 @@ export function Photo({ name, sizes, phone, priority, className = "", style }: P
             sizes={sizes}
             width={largest}
             height={entry.height}
-            alt={entry.alt}
+            alt={decorative ? "" : entry.alt}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}
             decoding="async"

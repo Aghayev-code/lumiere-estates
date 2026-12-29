@@ -37,6 +37,6 @@ export const readChoice = (params: URLSearchParams): Choice =>
   Object.fromEntries(filterKeys.map((k) => [k, params.get(k) ?? ""]).filter(([k, v]) => filters[k as FilterKey].options.some((o) => o.value === v)));
 
 export const toQuery = (choice: Choice) => {
-  const q = new URLSearchParams(Object.entries(choice).filter(([, v]) => v) as [string, string][]).toString();
+  const q = new URLSearchParams(filterKeys.flatMap((k) => (choice[k] ? [[k, choice[k]]] : []))).toString();
   return q ? `?${q}` : "";
 };

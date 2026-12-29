@@ -9,7 +9,7 @@ const homes = ["villa-solenne", "casa-ondara", "penthouse-aurelio", "masseria-to
 const paths = ["/", "/properties", "/properties/villa-solenne", "/properties/quinta-da-nevoa", "/about", "/contact", "/nothing-here"];
 
 for (const path of paths)
-  for (const width of [1440, 768, 390])
+  for (const width of [1440, 768, 390, 320])
     test(`${path} at ${width}px: accessible, no overflow, no errors`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -59,7 +59,10 @@ test("each home has its own page, title and three photographs", async ({ page })
 test("home search opens Properties with the filters applied", async ({ page }) => {
   await open(page, "/");
   await page.getByLabel("Location").selectOption("Italy");
+  await expect(page.getByRole("status")).toHaveText("2 homes fit");
   await page.getByLabel("Type").selectOption("Penthouses");
+  await expect(page.locator(".sentence")).toContainText("penthouses");
+  await expect(page.getByRole("status")).toHaveText("1 home fits");
   await page.getByRole("button", { name: "Search homes" }).click();
   await expect(page).toHaveURL(/\/properties\?type=penthouse&location=italy$/);
   await expect(page.locator(".listing .card-name")).toHaveText(["Penthouse Aurelio"]);
@@ -169,6 +172,81 @@ test("mobile navigation opens, traps focus, closes and moves", async ({ page }) 
   await page.locator("#mobile-menu").getByRole("link", { name: "About" }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator("#mobile-menu")).toBeHidden();
+});
+
+test("the map and the countries answer each other", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "/");
+  const map = page.locator(".places .map"), rows = page.locator(".places-body li");
+  await expect(map.locator(".map-home")).toHaveCount(8);
+  await rows.filter({ hasText: "Italy" }).hover();
+  await expect(map).toHaveAttribute("data-chosen", "Italy");
+  await rows.filter({ hasText: "Spain" }).getByRole("link").focus();
+  await expect(map).toHaveAttribute("data-chosen", "Spain");
+  await rows.filter({ hasText: "Italy" }).getByRole("link").click();
+  await expect(page).toHaveURL(/location=italy$/);
+  await expect(page.locator(".listing .card")).toHaveCount(2);
+});
+
+test("on a phone the map follows the scroll and stays in view", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "/");
+  const map = page.locator(".places .map");
+  for (const country of ["France", "Portugal"]) {
+    await page.locator(".places-body li", { hasText: country }).evaluate((e) => { const b = e.getBoundingClientRect(); scrollBy({ top: b.top + b.height / 2 - innerHeight * 0.665, behavior: "instant" }); });
+    await expect(map).toHaveAttribute("data-chosen", country);
+    await expect(map).toBeInViewport({ ratio: 0.95 });
+  }
+});
+
+test("on a phone the price and the way to ask stay in reach, then step aside", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "/properties/villa-solenne");
+  const bar = page.locator(".ask-bar");
+  await expect(bar).toBeHidden();
+  await page.locator("#about").scrollIntoViewIfNeeded();
+  await expect(bar).toBeVisible();
+  await expect(bar).toContainText("€18,500,000");
+  await bar.getByRole("link", { name: "Ask about it" }).click();
+  await expect(page.locator("#ask")).toBeInViewport();
+  await expect(bar).toBeHidden();
+});
+
+test("the sundial tells the hour in Paris, by day and by night", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-06-21T10:00:00Z") });
+  await page.goto(at("/about"));
+  const dial = page.locator(".sundial");
+  await expect(dial).toContainText("It is 12:00 in Paris");
+  // Sunset in Paris on the longest day is close to 21:58.
+  await expect(dial).toContainText(/sets at about 21:5\d/);
+  await expect(dial.locator(".sundial-shadow")).toHaveCount(1);
+  await page.clock.setSystemTime(new Date("2026-12-21T20:00:00Z"));
+  await page.reload();
+  await expect(dial).toContainText(/the sun is down. It rises at about 8:4\d/);
+  await expect(dial.locator(".sundial-shadow")).toHaveCount(0);
+});
+
+test("the header leaves while reading down and returns on the way up", async ({ page }) => {
+  await open(page, "/about");
+  const header = page.locator(".header");
+  await page.mouse.move(600, 400);
+  await page.mouse.wheel(0, 900);
+  await expect(header).toHaveAttribute("data-state", "away");
+  await page.waitForTimeout(500);
+  await page.mouse.wheel(0, -200);
+  await expect(header).toHaveAttribute("data-state", "back");
+  await expect(header).toBeInViewport({ ratio: 0.99 });
+});
+
+test("without motion nothing is animated and the light is already there", async ({ page }) => {
+  const scripts: string[] = [];
+  page.on("request", (r) => /gsap|ScrollTrigger/.test(r.url()) && scripts.push(r.url()));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "/");
+  await page.waitForTimeout(1500);
+  expect(scripts).toEqual([]);
+  await expect(page.locator("[data-reveal]")).toHaveCount(0);
+  await expect(page.locator(".plaster-night")).toHaveCSS("opacity", "0");
 });
 
 test("contact form validates every field, then can be used again", async ({ page }) => {
